@@ -16,21 +16,34 @@
     grid.appendChild(c);
   });
 
-  var f=document.getElementById('f'), out=document.getElementById('out');
+  var f=document.getElementById('f'), out=document.getElementById('out'), th=document.getElementById('thanks');
   function show(kind,en,hi){ out.className='msg '+kind; out.innerHTML='<span lang-en>'+en+'</span><span lang-hi>'+hi+'</span>'; }
+  function validContact(v){ v=v.trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.replace(/[^0-9]/g,'').length>=10; }
+  function newRef(){ var s=Date.now().toString(36).slice(-3)+Math.random().toString(36).slice(2,5); return 'KK-'+s.toUpperCase(); }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(f._gotcha && f._gotcha.value) return;
-    var need=['name','cat','contact'], ok=need.every(function(id){ return document.getElementById(id).value.trim(); }) && (document.getElementById('handle').value.trim()||document.getElementById('yt').value.trim()) && f.querySelector('input[name=way]:checked') && document.getElementById('consent').checked;
-    if(!ok){ show('err','Please fill in your name, an Instagram or YouTube profile, what you do, a way to reach you, pick how you would like to work with us, and tick the consent box.','कृपया नाम, इंस्टाग्राम या यूट्यूब प्रोफ़ाइल, आप क्या करते हैं और संपर्क भरिए, जुड़ने का तरीक़ा चुनिए और सहमति पर टिक कीजिए।'); return; }
+    var v=function(id){return document.getElementById(id).value.trim();};
+    if(!v('name')||!v('handle')){ show('err','Please fill in your name and your Instagram or YouTube.','कृपया अपना नाम और इंस्टाग्राम या यूट्यूब भरिए।'); return; }
+    if(!validContact(v('contact'))){ show('err','Please give a valid email or a WhatsApp number (10 digits or more) so we can reply.','जवाब देने के लिए सही ईमेल या व्हाट्सऐप नंबर (10 अंक या ज़्यादा) दीजिए।'); return; }
+    if(!document.getElementById('consent').checked){ show('err','Please tick the consent box.','कृपया सहमति पर टिक कीजिए।'); return; }
     var ep=(window.SITE||{}).formEndpoint;
-    if(!ep){ show('err','The form is not connected yet. Please come back soon.','फ़ॉर्म अभी जुड़ा नहीं है। कृपया थोड़ी देर बाद आइए।'); return; }
+    if(!ep){ show('err','The form is not connected yet. Please come back soon.','फ़ॉर्म अभी जुड़ा नहीं है।'); return; }
+    var ref=newRef(), name=v('name');
     var fd=new FormData(f), want=[]; f.querySelectorAll('input[name=want]:checked').forEach(function(x){want.push(x.value)});
-    fd.delete('want'); fd.append('want',want.join(', ')); fd.append('_subject','KisseKahaniyan collaboration request'); fd.append('subject','KisseKahaniyan collaboration request'); fd.append('from_name','KisseKahaniyan website'); if((window.SITE||{}).accessKey) fd.append('access_key', window.SITE.accessKey);
+    fd.delete('want'); fd.append('want',want.join(', ')); fd.append('request_no',ref);
+    var sub='KisseKahaniyan request '+ref+' - '+name; fd.append('_subject',sub); fd.append('subject',sub); fd.append('from_name','KisseKahaniyan website'); if((window.SITE||{}).accessKey) fd.append('access_key', window.SITE.accessKey);
+    var btn=f.querySelector('button[type=submit]'); btn.disabled=true; show('ok','Sending...','भेज रहे हैं...');
     fetch(ep,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
-      if(r.ok){ f.reset(); show('ok','Thank you. We have your request and will reply on the contact you gave.','धन्यवाद। आपकी रिक्वेस्ट मिल गई है। हम आपके दिए संपर्क पर जवाब देंगे।'); }
-      else { show('err','Something went wrong. Please try again in a moment.','कुछ गड़बड़ हुई। कृपया थोड़ी देर में फिर कोशिश कीजिए।'); }
-    }).catch(function(){ show('err','Could not send. Please check your connection and try again.','भेज नहीं सके। कृपया इंटरनेट देखकर फिर कोशिश कीजिए।'); });
+      btn.disabled=false;
+      if(r.ok){
+        try{ localStorage.setItem('kk_ref',ref); }catch(e){}
+        f.reset(); f.hidden=true; out.className='msg';
+        th.querySelectorAll('.tn').forEach(function(n){n.textContent=name;});
+        document.getElementById('refno').textContent=ref; document.getElementById('trackLink').href='track.html?ref='+ref;
+        th.hidden=false; th.scrollIntoView({behavior:'smooth',block:'center'}); th.focus();
+      } else { show('err','Something went wrong, your request was NOT sent. Please try again in a moment, or message us on Instagram.','कुछ गड़बड़ हुई, आपकी रिक्वेस्ट नहीं गई। थोड़ी देर में फिर कोशिश कीजिए या इंस्टाग्राम पर मैसेज कीजिए।'); }
+    }).catch(function(){ btn.disabled=false; show('err','Could not send, your request was NOT sent. Please check your connection and try again.','भेज नहीं सके, आपकी रिक्वेस्ट नहीं गई। इंटरनेट देखकर फिर कोशिश कीजिए।'); });
   });
 })();
 
