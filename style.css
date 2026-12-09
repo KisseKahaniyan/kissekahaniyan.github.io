@@ -82,3 +82,4 @@ section{padding:34px 0}
 details.more summary{cursor:pointer;color:var(--brand);font-weight:600}
 .thanks{border:2px solid var(--accent)} .thanks .ref{font-size:22px;letter-spacing:.05em;color:var(--accent)} .thanks .note{font-size:14px;color:var(--muted);margin-top:12px}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0} .steps span{padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:13px} .steps span.done{background:var(--accent);color:#fff} .steps span.now{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.hint{margin:-6px 0 0;font-size:13px;color:var(--muted)}

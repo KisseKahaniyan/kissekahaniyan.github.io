@@ -87,7 +87,11 @@
   <p class="sub"><span lang-en>Takes two minutes. We reply personally.</span><span lang-hi>दो मिनट लगते हैं। हम ख़ुद जवाब देते हैं।</span></p>
   <form id="f" class="card" novalidate>
     <div><label for="name"><span lang-en>Your name</span><span lang-hi>आपका नाम</span></label><input id="name" name="name" required autocomplete="name"></div>
-    <div><label for="handle"><span lang-en>Your Instagram or YouTube (link or @handle)</span><span lang-hi>आपका इंस्टाग्राम या यूट्यूब (लिंक या @हैंडल)</span></label><input id="handle" name="handle" placeholder="@yourname" required></div>
+    <div class="row2">
+      <div><label for="handle"><span lang-en>Instagram (link or @handle)</span><span lang-hi>इंस्टाग्राम (लिंक या @हैंडल)</span></label><input id="handle" name="handle" placeholder="@yourname"></div>
+      <div><label for="yt"><span lang-en>YouTube (link or @handle)</span><span lang-hi>यूट्यूब (लिंक या @हैंडल)</span></label><input id="yt" name="youtube" placeholder="@yourchannel"></div>
+    </div>
+    <p class="hint"><span lang-en>Give at least one of the two, both if you have them.</span><span lang-hi>दोनों में से कम से कम एक दीजिए, दोनों हों तो दोनों।</span></p>
     <div><label for="contact"><span lang-en>Email or WhatsApp number (so we can reply)</span><span lang-hi>ईमेल या व्हाट्सऐप नंबर (जवाब देने के लिए)</span></label><input id="contact" name="contact" required inputmode="email" autocomplete="email"></div>
     <div><label><span lang-en>How would you like to work with us?</span><span lang-hi>आप हमारे साथ कैसे जुड़ना चाहेंगे?</span></label>
       <div class="checks">
@@ -100,7 +104,6 @@
       <div class="row2" style="margin-top:12px">
         <div><label for="cat"><span lang-en>What do you do?</span><span lang-hi>आप क्या करते हैं?</span></label>
           <select id="cat" name="category"><option value="">-</option><option>Doctor / clinic</option><option>Shop / seller</option><option>School / tutor</option><option>Creator / brand</option><option>Other</option></select></div>
-        <div><label for="yt"><span lang-en>Another channel link (if any)</span><span lang-hi>कोई और चैनल लिंक (अगर है)</span></label><input id="yt" name="youtube" placeholder="@yourchannel"></div>
       </div>
       <div class="checks" style="margin-top:12px">
         <label><input type="checkbox" name="want" value="Family story Reel"><span lang-en>A family story Reel</span><span lang-hi>पारिवारिक कहानी की रील</span></label>

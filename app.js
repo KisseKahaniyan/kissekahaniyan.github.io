@@ -24,7 +24,7 @@
     e.preventDefault();
     if(f._gotcha && f._gotcha.value) return;
     var v=function(id){return document.getElementById(id).value.trim();};
-    if(!v('name')||!v('handle')){ show('err','Please fill in your name and your Instagram or YouTube.','कृपया अपना नाम और इंस्टाग्राम या यूट्यूब भरिए।'); return; }
+    if(!v('name')||!(v('handle')||v('yt'))){ show('err','Please fill in your name and at least one of Instagram or YouTube.','कृपया अपना नाम और इंस्टाग्राम या यूट्यूब, कम से कम एक, भरिए।'); return; }
     if(!validContact(v('contact'))){ show('err','Please give a valid email or a WhatsApp number (10 digits or more) so we can reply.','जवाब देने के लिए सही ईमेल या व्हाट्सऐप नंबर (10 अंक या ज़्यादा) दीजिए।'); return; }
     if(!document.getElementById('consent').checked){ show('err','Please tick the consent box.','कृपया सहमति पर टिक कीजिए।'); return; }
     var ep=(window.SITE||{}).formEndpoint;
