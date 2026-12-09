@@ -33,3 +33,5 @@
     }).catch(function(){ show('err','Could not send. Please check your connection and try again.','भेज नहीं सके। कृपया इंटरनेट देखकर फिर कोशिश कीजिए।'); });
   });
 })();
+
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-way]');if(!a)return;var r=document.querySelector('input[name=way][value="'+a.getAttribute('data-way')+'"]');if(r)r.checked=true;});

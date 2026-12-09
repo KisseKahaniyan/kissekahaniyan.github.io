@@ -69,3 +69,10 @@ footer .cols{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-con
   #sampleGrid .sample{min-width:72%;scroll-snap-align:start}
   .hero h1{font-size:30px}
 }
+
+.btn.sm{padding:8px 16px;font-size:14px;border-radius:999px;box-shadow:none}
+.mid{text-align:center;margin:26px 0 0}
+.cardcta{margin-top:14px!important}
+.stick{display:none}
+@media(max-width:860px){.nav a.btn.sm{display:inline-block}.stick{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:20;text-align:center}body{padding-bottom:78px}}
+section{padding:34px 0}
